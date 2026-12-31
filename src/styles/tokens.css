@@ -1,0 +1,96 @@
+/* ==========================================================================
+ * THRISUS Royal Adornments — Design System Tokens (AI Studio 1:1 Transplant)
+ * Mobile-first (360px base viewport), Warm Ivory & Royal Aubergine/Gold.
+ * ========================================================================== */
+
+:root {
+  /* --- Color Palette --- */
+  --thrisus-bg-canvas: #fdf9f2; /* Surface / Warm Ivory */
+  --thrisus-surface-primary: #ffffff; /* Pure White Card */
+  --thrisus-surface-soft: #f7f3ec; /* Warm Sand / Image Placeholder */
+  --thrisus-surface-container: #f1ede6; /* Surface Container */
+  --thrisus-surface-tint: #ebe8e1; /* Surface Container High */
+  --thrisus-surface-highest: #e6e2db; /* Surface Container Highest */
+  --thrisus-tag-lavender: #f1ede6; /* Subtle Warm Editorial Badge */
+
+  --thrisus-brand-plum: #250045; /* Deep Imperial Aubergine / Plum */
+  --thrisus-brand-plum-deep: #250045;
+  --thrisus-brand-plum-container: #3b1a5a; /* Royal Plum Container */
+  --thrisus-brand-plum-hover: #3b1a5a;
+  --thrisus-brand-plum-active: #1b0033;
+  --thrisus-on-primary-container: #a883ca;
+
+  --thrisus-accent-gold: #795905; /* Antique Burnished Gold Ink (WCAG AA on Ivory) */
+  --thrisus-accent-gold-hover: #5c4300;
+  --thrisus-accent-gold-container: #fdd177; /* Satin Champagne Gold CTA */
+  --thrisus-accent-gold-fixed: #ffdf9f; /* Soft Champagne Highlight */
+  --thrisus-accent-gold-soft: #ffdf9f;
+  --thrisus-accent-gold-ink: #795905;
+  --thrisus-on-secondary-fixed: #261a00;
+  --thrisus-on-secondary-container: #775804;
+
+  --thrisus-ink-primary: #1c1c18;
+  --thrisus-ink-secondary: #4b444f;
+  --thrisus-ink-muted: #7c7480;
+  --thrisus-ink-on-plum: #fdf9f2;
+
+  --thrisus-border-subtle: #e6e2db;
+  --thrisus-border-strong: #cdc3d0;
+
+  --thrisus-status-success-bg: #f0fdf4;
+  --thrisus-status-success-border: #bbf7d0;
+  --thrisus-status-success-ink: #059669;
+
+  --thrisus-status-error-bg: #ffdad6;
+  --thrisus-status-error-border: #f5c2c7;
+  --thrisus-status-error-ink: #ba1a1a;
+
+  /* --- Typography --- */
+  --thrisus-font-display: var(--font-thrisus-display), Georgia, "Times New Roman", serif;
+  --thrisus-font-sans: var(--font-thrisus-sans), -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+
+  --thrisus-text-xs: 0.75rem; /* 12px */
+  --thrisus-text-sm: 0.875rem; /* 14px */
+  --thrisus-text-base: 1rem; /* 16px */
+  --thrisus-text-lg: 1.125rem; /* 18px */
+  --thrisus-text-xl: clamp(1.25rem, 2.5vw, 1.5rem);
+  --thrisus-text-2xl: clamp(1.375rem, 3.5vw, 2rem);
+
+  /* --- Spacing & Sizing --- */
+  --thrisus-space-1: 0.25rem; /* 4px */
+  --thrisus-space-2: 0.5rem; /* 8px */
+  --thrisus-space-3: 0.75rem; /* 12px */
+  --thrisus-space-4: 1rem; /* 16px */
+  --thrisus-space-5: 1.25rem; /* 20px */
+  --thrisus-space-6: 1.5rem; /* 24px */
+  --thrisus-space-8: 2rem; /* 32px */
+  --thrisus-space-10: 2.5rem; /* 40px */
+  --thrisus-space-12: 3rem; /* 48px */
+
+  --thrisus-touch-min: 44px;
+  --thrisus-container-max: 72rem; /* 1152px */
+  --thrisus-header-height: 3.75rem; /* 60px */
+  --thrisus-bottom-nav-height: 4rem; /* 64px */
+  --thrisus-safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* --- Radii --- */
+  --thrisus-radius-sm: 0.5rem; /* 8px */
+  --thrisus-radius-md: 0.75rem; /* 12px */
+  --thrisus-radius-lg: 1rem; /* 16px */
+  --thrisus-radius-xl: 1.5rem; /* 24px */
+  --thrisus-radius-pill: 9999px;
+
+  /* --- Elevation --- */
+  --thrisus-shadow-sm: 0 4px 20px -2px rgba(59, 26, 90, 0.05),
+    0 2px 6px -1px rgba(201, 162, 77, 0.06);
+  --thrisus-shadow-md: 0 8px 24px -2px rgba(59, 26, 90, 0.08);
+  --thrisus-shadow-lg: 0 16px 40px rgba(37, 0, 69, 0.16);
+
+  /* --- Z-Index Layers --- */
+  --thrisus-z-header: 30;
+  --thrisus-z-bottom-nav: 35;
+  --thrisus-z-backdrop: 45;
+  --thrisus-z-drawer: 50;
+  --thrisus-z-skip: 60;
+}

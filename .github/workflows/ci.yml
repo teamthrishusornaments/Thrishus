@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop, "feature/**"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint, OpenNext Build & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Cloudflare Worker binding types
+        run: npm run cf-typegen
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build OpenNext Worker bundle
+        run: npm run build:worker
+
+      - name: Run security, monitoring, auth, admin, customer, catalog, checkout, shipping, static RLS, and unit checks
+        run: npm run test:security && npm run test:monitoring && npm run test:auth && npm run test:admin && npm run test:customer && npm run test:catalog && npm run test:checkout && npm run test:shipping && npm run test:rls:static && npm run test:unit
+
+      - name: Install Playwright Chromium for E2E checks
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 fonts-liberation || sudo apt-get install -y --no-install-recommends libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 fonts-liberation
+          npx playwright install chromium
+
+      - name: Run @smoke and @responsive checks against OpenNext Worker preview
+        env:
+          CI: "true"
+        run: npm run test:e2e
